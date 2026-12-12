@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "methodology_version": "1.1.1",
-  "generated_at_utc": "2026-12-05T04:34:45+00:00",
-  "publication_date": "2026-12-04",
-  "bugout_index": 57.44,
+  "generated_at_utc": "2026-12-12T12:23:37+00:00",
+  "publication_date": "2026-12-12",
+  "bugout_index": 57.43,
   "interpretation": {
     "band": "Moderate Stability",
     "risk": "Warning Signs",
@@ -11,11 +11,11 @@
   },
   "metrics": {
     "inflation_rate": {
-      "raw": 3.7172508442689933,
-      "normalized": 45.13,
+      "raw": 3.732507237058674,
+      "normalized": 45.07,
       "weight": 0.15,
-      "observation_date": "2026-09-01",
-      "source_fetched_at": "2026-09-01",
+      "observation_date": "2026-11-01",
+      "source_fetched_at": "2026-11-01",
       "status": "success"
     },
     "incident_rate": {
@@ -102,27 +102,27 @@
   },
   "markets": {
     "status": "success",
-    "fetched_at": "2026-12-05",
-    "gold_usd_per_oz": 3795.1499,
-    "silver_usd_per_oz": 46.3535,
-    "dxy": 123.9881
+    "fetched_at": "2026-12-12",
+    "gold_usd_per_oz": 3731.4199,
+    "silver_usd_per_oz": 43.8455,
+    "dxy": 124.5892
   },
   "pulse": {
     "status": "success",
-    "fetched_at": "2026-12-04",
+    "fetched_at": "2026-12-11",
     "values": {
-      "initial_jobless_claims": 181000.0,
+      "initial_jobless_claims": 193000.0,
       "consumer_sentiment_umich": 48.0,
       "business_confidence": 98.96989,
-      "yield_curve_10y_2y": 0.22,
-      "vix": 18.46
+      "yield_curve_10y_2y": 0.14,
+      "vix": 26.23
     },
     "dates": {
-      "initial_jobless_claims": "2026-11-28",
+      "initial_jobless_claims": "2026-12-05",
       "consumer_sentiment_umich": "2026-10-01",
       "business_confidence": "2024-01-01",
-      "yield_curve_10y_2y": "2026-12-04",
-      "vix": "2026-12-03"
+      "yield_curve_10y_2y": "2026-12-11",
+      "vix": "2026-12-10"
     }
   },
   "labor_shadow": {
@@ -448,17 +448,13 @@
     "reading": "12-month percent change",
     "seasonal_adjustment": "not seasonally adjusted",
     "values": {
-      "food_cpi_yoy": 2.5
+      "food_cpi_yoy": 3.4
     },
     "dates": {
-      "food_cpi_yoy": "2026-09-01"
+      "food_cpi_yoy": "2026-11-01"
     },
     "observations": {
       "food_cpi_yoy": [
-        {
-          "date": "2023-09-01",
-          "value": 3.7
-        },
         {
           "date": "2023-10-01",
           "value": 3.3
@@ -598,6 +594,10 @@
         {
           "date": "2026-09-01",
           "value": 2.5
+        },
+        {
+          "date": "2026-11-01",
+          "value": 3.4
         }
       ]
     },
@@ -615,41 +615,13 @@
     },
     "reading": "total individuals in the NYC DHS shelter system",
     "values": {
-      "nyc_dhs_total_individuals": 83073
+      "nyc_dhs_total_individuals": 82707
     },
     "dates": {
-      "nyc_dhs_total_individuals": "2026-12-03"
+      "nyc_dhs_total_individuals": "2026-12-10"
     },
     "observations": {
       "nyc_dhs_total_individuals": [
-        {
-          "date": "2026-09-05",
-          "value": 83682
-        },
-        {
-          "date": "2026-09-06",
-          "value": 83862
-        },
-        {
-          "date": "2026-09-07",
-          "value": 83735
-        },
-        {
-          "date": "2026-09-08",
-          "value": 83923
-        },
-        {
-          "date": "2026-09-09",
-          "value": 83840
-        },
-        {
-          "date": "2026-09-10",
-          "value": 83772
-        },
-        {
-          "date": "2026-09-11",
-          "value": 83685
-        },
         {
           "date": "2026-09-12",
           "value": 83705
@@ -981,6 +953,34 @@
         {
           "date": "2026-12-03",
           "value": 83073
+        },
+        {
+          "date": "2026-12-04",
+          "value": 83033
+        },
+        {
+          "date": "2026-12-05",
+          "value": 83087
+        },
+        {
+          "date": "2026-12-06",
+          "value": 83267
+        },
+        {
+          "date": "2026-12-07",
+          "value": 83215
+        },
+        {
+          "date": "2026-12-08",
+          "value": 83056
+        },
+        {
+          "date": "2026-12-09",
+          "value": 83053
+        },
+        {
+          "date": "2026-12-10",
+          "value": 82707
         }
       ]
     },
@@ -1220,17 +1220,13 @@
     },
     "reading": "average occupancy rate of San Francisco year-round temporary shelter and crisis intervention programs, in percent",
     "values": {
-      "sf_shelter_occupancy_rate": 90.0
+      "sf_shelter_occupancy_rate": 89.0
     },
     "dates": {
-      "sf_shelter_occupancy_rate": "2026-09-30"
+      "sf_shelter_occupancy_rate": "2026-10-31"
     },
     "observations": {
       "sf_shelter_occupancy_rate": [
-        {
-          "date": "2024-10-31",
-          "value": 92.0
-        },
         {
           "date": "2024-11-30",
           "value": 93.0
@@ -1322,6 +1318,10 @@
         {
           "date": "2026-09-30",
           "value": 90.0
+        },
+        {
+          "date": "2026-10-31",
+          "value": 89.0
         }
       ]
     },
@@ -1617,7 +1617,7 @@
       {
         "observation_date": "2026-10-01",
         "vintage_initial": 159293.0,
-        "vintage_first": null,
+        "vintage_first": 159215.0,
         "vintage_second": null,
         "initial_release_date": "2026-11-06"
       },
@@ -2663,6 +2663,28 @@
         "debt_to_gdp_ratio_normalized": "39.41",
         "homelessness_rate_normalized": "56.0",
         "trust_in_government_normalized": "48.75"
+      },
+      {
+        "date": "2026-12-12",
+        "bugout_index": "57.43",
+        "inflation_rate": "3.732507237058674",
+        "inflation_rate_observation_date": "2026-11-01",
+        "incident_rate": "2443.27",
+        "incident_rate_observation_date": "2026-04-30",
+        "unemployment_rate": "4.0",
+        "unemployment_rate_observation_date": "2026-11-01",
+        "debt_to_gdp_ratio": "121.18773",
+        "debt_to_gdp_ratio_observation_date": "2026-04-01",
+        "homelessness_rate": "0.22",
+        "homelessness_rate_observation_date": "2025-01-01",
+        "trust_in_government": "39.0",
+        "trust_in_government_observation_date": "2026",
+        "inflation_rate_normalized": "45.07",
+        "incident_rate_normalized": "74.09",
+        "unemployment_rate_normalized": "84.0",
+        "debt_to_gdp_ratio_normalized": "39.41",
+        "homelessness_rate_normalized": "56.0",
+        "trust_in_government_normalized": "48.75"
       }
     ],
     "markets": [
@@ -2863,6 +2885,12 @@
         "gold_usd_per_oz": "3795.1499",
         "silver_usd_per_oz": "46.3535",
         "dxy": "123.9881"
+      },
+      {
+        "date": "2026-12-12",
+        "gold_usd_per_oz": "3731.4199",
+        "silver_usd_per_oz": "43.8455",
+        "dxy": "124.5892"
       }
     ],
     "pulse": [
@@ -3129,6 +3157,14 @@
         "business_confidence": "98.96989",
         "yield_curve_10y_2y": "0.22",
         "vix": "18.46"
+      },
+      {
+        "date": "2026-12-12",
+        "initial_jobless_claims": "193000.0",
+        "consumer_sentiment_umich": "48.0",
+        "business_confidence": "98.96989",
+        "yield_curve_10y_2y": "0.14",
+        "vix": "26.23"
       }
     ],
     "labor_shadow": [
@@ -3208,6 +3244,13 @@
         "prime_age_epop_observation_date": "2026-11-01",
         "prime_age_lfpr": "83.5",
         "prime_age_lfpr_observation_date": "2026-11-01"
+      },
+      {
+        "date": "2026-12-12",
+        "prime_age_epop": "80.7",
+        "prime_age_epop_observation_date": "2026-11-01",
+        "prime_age_lfpr": "83.5",
+        "prime_age_lfpr_observation_date": "2026-11-01"
       }
     ],
     "food_shadow": [
@@ -3265,6 +3308,11 @@
         "date": "2026-12-04",
         "food_cpi_yoy": "2.5",
         "food_cpi_yoy_observation_date": "2026-09-01"
+      },
+      {
+        "date": "2026-12-12",
+        "food_cpi_yoy": "3.4",
+        "food_cpi_yoy_observation_date": "2026-11-01"
       }
     ],
     "nyc_dhs_shadow": [
@@ -3317,6 +3365,11 @@
         "date": "2026-12-04",
         "nyc_dhs_total_individuals": "83073",
         "nyc_dhs_total_individuals_observation_date": "2026-12-03"
+      },
+      {
+        "date": "2026-12-12",
+        "nyc_dhs_total_individuals": "82707",
+        "nyc_dhs_total_individuals_observation_date": "2026-12-10"
       }
     ],
     "pew_trust_shadow": [
@@ -3362,6 +3415,11 @@
       },
       {
         "date": "2026-12-04",
+        "pew_public_trust": "17",
+        "pew_public_trust_observation_date": "2025-09-28"
+      },
+      {
+        "date": "2026-12-12",
         "pew_public_trust": "17",
         "pew_public_trust_observation_date": "2025-09-28"
       }
@@ -3465,6 +3523,17 @@
         "gallup_supreme_court_observation_date": "2026-06-15",
         "gallup_core_institutions": "27",
         "gallup_core_institutions_observation_date": "2026-06-15"
+      },
+      {
+        "date": "2026-12-12",
+        "gallup_congress": "9",
+        "gallup_congress_observation_date": "2026-06-15",
+        "gallup_presidency": "27",
+        "gallup_presidency_observation_date": "2026-06-15",
+        "gallup_supreme_court": "27",
+        "gallup_supreme_court_observation_date": "2026-06-15",
+        "gallup_core_institutions": "27",
+        "gallup_core_institutions_observation_date": "2026-06-15"
       }
     ],
     "ramsey_shelter_shadow": [
@@ -3510,6 +3579,11 @@
       },
       {
         "date": "2026-12-04",
+        "ramsey_shelter_total_people": "562",
+        "ramsey_shelter_total_people_observation_date": "2026-10-01"
+      },
+      {
+        "date": "2026-12-12",
         "ramsey_shelter_total_people": "562",
         "ramsey_shelter_total_people_observation_date": "2026-10-01"
       }
@@ -3595,6 +3669,15 @@
         "austin_sheltered_people_observation_date": "2025-07-01",
         "denver_shelter_occupancy": "93",
         "denver_shelter_occupancy_observation_date": "2026-06-30"
+      },
+      {
+        "date": "2026-12-12",
+        "nashville_hmis_people": "2907",
+        "nashville_hmis_people_observation_date": "2026-07-31",
+        "austin_sheltered_people": "1070",
+        "austin_sheltered_people_observation_date": "2025-07-01",
+        "denver_shelter_occupancy": "93",
+        "denver_shelter_occupancy_observation_date": "2026-06-30"
       }
     ],
     "sf_shelter_shadow": [
@@ -3642,6 +3725,11 @@
         "date": "2026-12-04",
         "sf_shelter_occupancy_rate": "90.0",
         "sf_shelter_occupancy_rate_observation_date": "2026-09-30"
+      },
+      {
+        "date": "2026-12-12",
+        "sf_shelter_occupancy_rate": "89.0",
+        "sf_shelter_occupancy_rate_observation_date": "2026-10-31"
       }
     ]
   }

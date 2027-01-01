@@ -16,6 +16,7 @@ from typing import Any, Dict, List, Optional
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from runtime.data.fetch.annual_inputs import AnnualInputError, load_annual_row
 from runtime.publish.week_note import (
     build_week_note,
     describe_core_age,
@@ -245,6 +246,10 @@ def sparkline_svg(values: List[Optional[float]], width: int = 120, height: int =
 
 # ------------------------------------------------------------------ Formatting
 
+# Used only when the snapshot and the annual checklist both lack a HUD URL.
+# Do not pin a year-specific AHAR PDF here; the checklist row names the report.
+HUD_AHAR_FALLBACK_URL = "https://www.huduser.gov/portal/datasets/ahar.html"
+
 METRIC_LABELS = {
     "inflation_rate": {"label": "Inflation Rate", "unit": "%", "source": "FRED (CPIAUCSL)",
                        "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"},
@@ -258,7 +263,7 @@ METRIC_LABELS = {
                           "source_url": "https://fred.stlouisfed.org/series/GFDEGDQ188S"},
     "homelessness_rate": {"label": "Homelessness Rate", "unit": "% of pop.",
                           "source": "HUD AHAR",
-                          "source_url": "https://www.huduser.gov/portal/sites/default/files/pdf/2024-AHAR-Part-1.pdf"},
+                          "source_url": HUD_AHAR_FALLBACK_URL},
     "trust_in_government": {"label": "Trust in Government", "unit": "% confidence",
                             "source": "Edelman Trust Barometer",
                             "source_url": "https://www.edelman.com/trust"},
@@ -394,6 +399,36 @@ GALLUP_CONFIDENCE_SHADOW_COLORS = {
     "gallup_core_institutions": "#0f766e",
 }
 GALLUP_CONFIDENCE_SOURCE_URL = "https://news.gallup.com/poll/1597/confidence-institutions.aspx"
+
+
+def _http_url(value: Any) -> Optional[str]:
+    text = str(value or "").strip()
+    if text.startswith(("https://", "http://")):
+        return text
+    return None
+
+
+def _annual_csv_source_url(metric: str) -> Optional[str]:
+    try:
+        row = load_annual_row(metric)
+    except AnnualInputError:
+        return None
+    return _http_url(row.get("source_url"))
+
+
+def _core_source_url(key: str, meta: Dict[str, str], entry: Dict[str, Any]) -> str:
+    """Prefer the snapshot's own source link for the annual HUD input."""
+    if key != "homelessness_rate":
+        return meta["source_url"]
+    provenance = (entry or {}).get("provenance") or {}
+    for candidate in (provenance.get("source_url"), (entry or {}).get("source_url")):
+        url = _http_url(candidate)
+        if url:
+            return url
+    csv_url = _annual_csv_source_url("homelessness_rate")
+    if csv_url:
+        return csv_url
+    return meta["source_url"]
 
 
 def _fmt(val, unit: str = "", digits: int = 2) -> str:
@@ -653,7 +688,7 @@ def render_site(snapshot: Dict[str, Any]) -> None:
             "label": meta["label"],
             "unit": meta["unit"],
             "source": meta["source"],
-            "source_url": meta["source_url"],
+            "source_url": _core_source_url(key, meta, entry),
             "raw": entry.get("raw"),
             "normalized": entry.get("normalized"),
             "weight_pct": round(entry.get("weight", 0) * 100, 1),

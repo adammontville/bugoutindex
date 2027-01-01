@@ -118,14 +118,14 @@ def describe_core_age(key: str, entry: Optional[dict], publication: str) -> Dict
     fake = _is_fake(fetched)
 
     if kind == "manual" or (key == "homelessness_rate" and (fake or not fetched)):
-        return {"text": _manual_age(provenance, published), "stale": False}
+        return {"text": _manual_age(provenance), "stale": False}
 
     if kind == "file" or (key == "incident_rate" and (fake or not fetched)):
         return {"text": _file_age(provenance, published), "stale": False}
 
     if kind == "annual" or _is_year(fetched):
-        year = str(provenance.get("year") or fetched)
-        return {"text": _annual_age(year, published), "stale": False}
+        year = str(provenance.get("year") or fetched or "")
+        return {"text": _annual_age(provenance, year), "stale": False}
 
     observed = _as_date(_generic_stamp(entry))
     if observed is None or published is None:
@@ -300,17 +300,9 @@ def _disclaimer(snapshot: Dict[str, Any]) -> str:
     )
 
 
-def _manual_age(provenance: dict, published: Optional[date]) -> str:
-    last_set = provenance.get("last_set") or "a manual annual input"
-    period = provenance.get("observation_period")
-    bits = [f"manual, last set {last_set}"]
-    if period:
-        bits.append(str(period))
-    anchor = _as_date(provenance.get("reference_date"))
-    if anchor is not None and published is not None:
-        days = (published - anchor).days
-        bits.append(_days_since(days, anchor))
-    return " · ".join(bits)
+def _manual_age(provenance: dict) -> str:
+    """Annual HUD tile: report name and count period, not days since PIT night."""
+    return _annual_report_age(provenance, fallback="annual HUD AHAR")
 
 
 def _file_age(provenance: dict, published: Optional[date]) -> str:
@@ -336,14 +328,37 @@ def _file_age(provenance: dict, published: Optional[date]) -> str:
     return " · ".join(bits)
 
 
-def _annual_age(year: str, published: Optional[date]) -> str:
-    if not _is_year(year):
-        return f"annual, last set {year}"
-    anchor = date(int(year), 1, 1)
-    if published is None:
-        return f"annual, last set {year}"
-    days = (published - anchor).days
-    return f"annual, last set {year} · {_days_since(days, anchor)}"
+def _annual_age(provenance: dict, year: str) -> str:
+    """Annual checklist tile: report year, not days since 1 January."""
+    fallback = f"annual, {year}" if _is_year(year) else "annual input"
+    return _annual_report_age(provenance, fallback=fallback, year=year)
+
+
+def _annual_report_age(provenance: dict, *, fallback: str, year: str = "") -> str:
+    """Lead with the checklist source and observation period.
+
+    Days since the January count night (or 1 January of a survey year) make
+    an annual figure look neglected. Those day counts stay off this line.
+    """
+    source = str(provenance.get("last_set") or provenance.get("source") or "").strip()
+    period = str(provenance.get("observation_period") or "").strip()
+    if source and period and period not in source:
+        return f"{source} ({_count_period_label(period)})"
+    if source:
+        return source
+    if period:
+        return _count_period_label(period)
+    if _is_year(year):
+        return f"annual, {year}"
+    return fallback
+
+
+def _count_period_label(period: str) -> str:
+    """Keep the stored period; shorten HUD's point-in-time phrase for the tile."""
+    suffix = " point-in-time count"
+    if period.lower().endswith(suffix):
+        return period[: -len(suffix)] + " count"
+    return period
 
 
 def _core_level_clauses(snapshot: dict) -> List[str]:

@@ -186,7 +186,8 @@ def test_fake_fetch_timestamp_is_not_shown():
     assert "2025-01-01T00:00:00Z" not in crime["text"]
     assert crime["text"].startswith("file vintage")
     assert "2025-01-01T00:00:00Z" not in homelessness["text"]
-    assert homelessness["text"].startswith("manual, last set")
+    assert homelessness["text"] == "annual HUD AHAR"
+    assert "days since" not in homelessness["text"]
 
 
 def test_tile_ages_use_real_anchors():
@@ -225,17 +226,17 @@ def test_tile_ages_use_real_anchors():
         {"provenance": fetch_homelessness()["provenance"]},
         publication,
     )
-    assert homelessness["text"].startswith("manual, last set 2025 HUD AHAR")
-    assert "January 2025 point-in-time count" in homelessness["text"]
-    assert f"{_days(publication, '2025-01-01')} days since 2025-01-01" in homelessness["text"]
+    assert homelessness["text"] == "2025 HUD AHAR (January 2025 count)"
+    assert "days since" not in homelessness["text"]
+    assert "2025-01-01" not in homelessness["text"]
 
     trust = describe_core_age(
         "trust_in_government",
         {"source_fetched_at": "2025", "provenance": {"kind": "annual", "year": "2025"}},
         publication,
     )
-    assert trust["text"].startswith("annual, last set 2025")
-    assert f"{_days(publication, '2025-01-01')} days since 2025-01-01" in trust["text"]
+    assert trust["text"] == "annual, 2025"
+    assert "days since" not in trust["text"]
 
     confidence = describe_pulse_age("2024-01-01", publication, flat=True)
     assert confidence["stale"] is True
@@ -314,9 +315,18 @@ def test_committed_snapshot_note_is_sourced():
         age = describe_core_age(key, entry, publication)
         assert age["text"]
         assert "2025-01-01T00:00:00Z" not in age["text"]
-    assert describe_core_age("homelessness_rate", snapshot["metrics"]["homelessness_rate"], publication)["text"].startswith(
-        "manual, last set"
-    )
+    homelessness_age = describe_core_age(
+        "homelessness_rate", snapshot["metrics"]["homelessness_rate"], publication
+    )["text"]
+    homelessness_prov = snapshot["metrics"]["homelessness_rate"]["provenance"]
+    assert homelessness_prov["last_set"] in homelessness_age
+    assert "days since" not in homelessness_age
+    trust_age = describe_core_age(
+        "trust_in_government", snapshot["metrics"]["trust_in_government"], publication
+    )["text"]
+    trust_prov = snapshot["metrics"]["trust_in_government"]["provenance"]
+    assert trust_prov["source"] in trust_age
+    assert "days since" not in trust_age
     assert "file vintage" in describe_core_age(
         "incident_rate", snapshot["metrics"]["incident_rate"], publication
     )["text"]
